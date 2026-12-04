@@ -46,8 +46,9 @@ public class Point {
    */
   @Override
   public String toString() {
-    // TODO
-    return "";
+    String x_str = String.valueOf(this.x);
+    String y_str = String.valueOf(this.y);
+    return "(" + x_str + ", " + y_str + ")";
   }
 
   /**
@@ -58,8 +59,16 @@ public class Point {
    */
   @Override
   public boolean equals(Object o) {
-    // TODO: check that o is a Point (use `instanceof`), cast it, and compare
-    //       the x and y fields.
+    if (o instanceof Point) {
+      Point other = (Point) o;
+
+      if (this.x == other.getX() && this.y == other.getY()) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+
     return false;
   }
 
@@ -71,7 +80,6 @@ public class Point {
    */
   @Override
   public int hashCode() {
-    // TODO: Objects.hash(x, y) is an easy way to combine the fields.
-    return 0;
+    return Objects.hash(this.x, this.y);
   }
 }
