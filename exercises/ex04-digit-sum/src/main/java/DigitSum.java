@@ -21,7 +21,16 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        // TODO: complete
-        return 0;
+        // Idea of dividing by the place value, and then taking the floor of that decimal to get the quotient
+        // (Place value)
+        long number = Math.abs((long) n);
+        int sum = 0;
+
+        while (number > 0) {
+            sum += number % 10;
+            number /= 10;
+        }
+
+        return sum;
     }
 }
